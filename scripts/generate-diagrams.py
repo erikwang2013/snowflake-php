@@ -29,14 +29,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LABEL_DIR = os.path.join(ROOT, "scripts", "i18n")
 OUT_DIR = os.path.join(ROOT, "docs", "i18n", "img")
 
-FONT = ("-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', "
-        "'PingFang SC', 'Hiragino Sans', 'Yu Gothic', 'Malgun Gothic', "
-        "Roboto, 'Noto Sans CJK SC', 'Source Han Sans SC', 'Microsoft YaHei', "
-        "'Kohinoor Devanagari', 'Devanagari Sangam MN', 'Nirmala UI', "
-        "'Noto Sans Devanagari', 'Bangla MN', 'Bangla Sangam MN', 'Noto Sans Bengali', "
-        "'Geeza Pro', 'Noto Sans Arabic', Arial, sans-serif")
-MONO = ("'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, "
-        "'Courier New', monospace")
+# Open-licensed faces only (Noto/Source Han: OFL, DejaVu: Bitstream Vera,
+# Liberation: OFL). Proprietary system faces stay out of the stack.
+FONT = ("'Noto Sans', 'Noto Sans CJK SC', 'Noto Sans SC', 'Noto Sans JP', "
+        "'Noto Sans KR', 'Source Han Sans SC', 'Noto Sans Devanagari', "
+        "'Noto Sans Bengali', 'Noto Sans Arabic', 'DejaVu Sans', "
+        "'Liberation Sans', sans-serif")
+MONO = ("'DejaVu Sans Mono', 'Liberation Mono', 'Noto Sans Mono', monospace")
 
 INK   = "#0f1e33"; BODY = "#3d4d66"; MUTED = "#6b7c96"; FAINT = "#93a3b8"
 LINE  = "#dbe6f5"; RULE = "#e8eefa"

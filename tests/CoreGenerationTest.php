@@ -160,6 +160,29 @@ class CoreGenerationTest extends TestCase
         }
     }
 
+    public function testNullFromResolverOnANewMillisecondWaitsInsteadOfThrowing(): void
+    {
+        // A shared Redis counter can be exhausted by another process while
+        // this instance is still on the previous millisecond. The core must
+        // wait for the next millisecond, not fail the call.
+        $resolver = new class implements SequenceResolver {
+            public int $calls = 0;
+
+            public function next(int $timestamp, int $maxSequence): ?int
+            {
+                $this->calls++;
+
+                return $this->calls === 1 ? null : 0;
+            }
+        };
+        $snowflake = new Snowflake(sequenceResolver: $resolver);
+
+        $id = $snowflake->id();
+
+        $this->assertSame(2, $resolver->calls);
+        $this->assertSame(0, $snowflake->parseId($id)['sequence']);
+    }
+
     public function testAlwaysNullResolverThrowsRuntimeException(): void
     {
         $resolver = new class implements SequenceResolver {

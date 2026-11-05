@@ -14,15 +14,22 @@ jobs:
       matrix:
         php: ['8.0', '8.1', '8.2', '8.3', '8.4', '8.5']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: ${{ matrix.php }}
           coverage: none
 
-      - name: Install dependencies
+      # The committed lock resolves PHPUnit 11, which needs PHP >= 8.2.
+      - name: Install dependencies (locked)
+        if: matrix.php != '8.0' && matrix.php != '8.1'
+        run: composer install --prefer-dist --no-interaction --no-progress
+
+      # PHP 8.0 / 8.1 need a per-version resolve (PHPUnit 9.6 / 10).
+      - name: Install dependencies (per-PHP resolution)
+        if: matrix.php == '8.0' || matrix.php == '8.1'
         run: composer update --prefer-dist --no-interaction --no-progress
 
       - name: Run tests (PHPUnit 9 on PHP 8.0)
@@ -43,16 +50,19 @@ jobs:
     name: Static analysis
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Setup PHP
-        uses: shivammathur/setup-php@v2
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
           coverage: none
 
       - name: Install dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
+
+      - name: Audit dependencies
+        run: composer audit
 
       # phpstan.neon.dist stubs the Laravel / ThinkPHP / Hyperf symbols the
       # adapters touch, so this passes with none of them installed.
@@ -63,7 +73,7 @@ jobs:
     name: Diagrams up to date
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Regenerate every localized diagram
         run: python3 scripts/generate-diagrams.py

@@ -194,8 +194,12 @@ class Snowflake
         }
 
         $seq = $this->sequenceResolver->next($offset, $this->maxSequence);
-        if ($seq === null && $timestamp === $this->lastTimestamp) {
-            $timestamp = $this->waitNextMillis($this->lastTimestamp);
+        if ($seq === null) {
+            // The resolver has no slot left for this millisecond — this
+            // instance may have used them all, or another process sharing the
+            // counter has. Wait for the next millisecond and try once; a
+            // resolver that still returns null cannot make progress.
+            $timestamp = $this->waitNextMillis($timestamp);
             $offset = $timestamp - $this->epoch;
             if ($offset > $this->maxTimestampOffset) {
                 throw new TimestampOverflowException($offset, $this->maxTimestampOffset);
