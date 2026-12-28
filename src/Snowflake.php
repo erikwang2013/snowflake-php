@@ -284,7 +284,21 @@ class Snowflake
                     )
                 );
             }
-            $resolver = new $resolverClass();
+            try {
+                $resolver = new $resolverClass();
+            } catch (\Throwable $e) {
+                // Abstract / constructor-arg resolvers pass the class check but fail
+                // with \Error on instantiation; surface that as a config error.
+                throw new \InvalidArgumentException(
+                    sprintf(
+                        'Config "sequence_resolver" (%s) could not be instantiated: %s',
+                        $resolverClass,
+                        $e->getMessage()
+                    ),
+                    0,
+                    $e
+                );
+            }
         }
 
         return new self(

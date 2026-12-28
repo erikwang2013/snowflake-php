@@ -541,7 +541,7 @@ $resolver = new RedisSequenceResolver($redis, 'snowflake:seq:', 1);
 $snowflake = new Snowflake(sequenceResolver: $resolver);
 ```
 
-`__construct(object $client, string $keyPrefix = 'snowflake:seq:', int $ttlSeconds = 1)` —— 客户端由外部注入，既不依赖 `redis` 扩展，也不需要 Predis。TTL 设长一点是安全的：计数器会在同一毫秒内持续增长，于是正确地返回 `null`，直到下一毫秒开始。
+`__construct(object $client, string $keyPrefix = 'snowflake:seq:', int $ttlSeconds = 1)` —— 客户端由外部注入，既不依赖 `redis` 扩展，也不需要 Predis。TTL 设长一点是安全的：计数器会在同一毫秒内持续增长，于是正确地返回 `null`，直到下一毫秒开始。客户端的失败返回不会被吞掉：`incr()` 返回非整数/非正值，或首次 `expire()` 返回 falsy（`false`/`0`）时抛 `RuntimeException`，避免生成错误序列号或留下没有 TTL 的毫秒键。
 
 ## 异常处理
 

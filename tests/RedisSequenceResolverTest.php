@@ -184,6 +184,64 @@ class RedisSequenceResolverTest extends TestCase
         (new RedisSequenceResolver($zeroClient))->next(12345, 4095);
     }
 
+    public function testFailedExpireResponseIsRejected(): void
+    {
+        $failingClient = new class {
+            public function incr(string $key): int
+            {
+                return 1;
+            }
+
+            public function expire(string $key, int $seconds)
+            {
+                return false;
+            }
+        };
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('expire() returned bool');
+
+        (new RedisSequenceResolver($failingClient))->next(12345, 4095);
+    }
+
+    public function testZeroExpireResponseIsRejected(): void
+    {
+        $zeroClient = new class {
+            public function incr(string $key): int
+            {
+                return 1;
+            }
+
+            public function expire(string $key, int $seconds): int
+            {
+                return 0;
+            }
+        };
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('expire() returned int');
+
+        (new RedisSequenceResolver($zeroClient))->next(12345, 4095);
+    }
+
+    public function testTruthyIntExpireResponseIsAccepted(): void
+    {
+        // Predis returns 1 from EXPIRE, not a boolean
+        $predisLikeClient = new class {
+            public function incr(string $key): int
+            {
+                return 1;
+            }
+
+            public function expire(string $key, int $seconds): int
+            {
+                return 1;
+            }
+        };
+
+        $this->assertSame(0, (new RedisSequenceResolver($predisLikeClient))->next(12345, 4095));
+    }
+
     public function testSnowflakeCoreProducesIncreasingIds(): void
     {
         $snowflake = new Snowflake(sequenceResolver: new RedisSequenceResolver(new FakeRedisClient()));
