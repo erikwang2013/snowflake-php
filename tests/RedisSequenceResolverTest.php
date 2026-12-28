@@ -145,6 +145,45 @@ class RedisSequenceResolverTest extends TestCase
         (new RedisSequenceResolver(new \stdClass()))->next(12345, 4095);
     }
 
+    public function testFailedIncrResponseIsRejectedInsteadOfYieldingNegativeSequence(): void
+    {
+        $failingClient = new class {
+            public function incr(string $key)
+            {
+                return false;
+            }
+
+            public function expire(string $key, int $seconds): bool
+            {
+                return true;
+            }
+        };
+
+        $this->expectException(\RuntimeException::class);
+        $this->expectExceptionMessage('incr() returned bool');
+
+        (new RedisSequenceResolver($failingClient))->next(12345, 4095);
+    }
+
+    public function testZeroIncrResponseIsRejected(): void
+    {
+        $zeroClient = new class {
+            public function incr(string $key): int
+            {
+                return 0;
+            }
+
+            public function expire(string $key, int $seconds): bool
+            {
+                return true;
+            }
+        };
+
+        $this->expectException(\RuntimeException::class);
+
+        (new RedisSequenceResolver($zeroClient))->next(12345, 4095);
+    }
+
     public function testSnowflakeCoreProducesIncreasingIds(): void
     {
         $snowflake = new Snowflake(sequenceResolver: new RedisSequenceResolver(new FakeRedisClient()));

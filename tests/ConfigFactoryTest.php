@@ -15,8 +15,7 @@ use Erikwang2013\Snowflake\Snowflake;
 
 /**
  * Snowflake::fromConfig factory: complete/partial configs, resolver
- * wiring and numeric validation. Also documents two known validation
- * gaps (bit counts and non-string resolvers bypass intConfig).
+ * wiring and numeric validation.
  */
 class ConfigFactoryTest extends TestCase
 {
@@ -139,7 +138,26 @@ class ConfigFactoryTest extends TestCase
             'zero epoch' => [['epoch' => 0], 'epoch'],
             'negative epoch' => [['epoch' => -1], 'epoch'],
             'huge float epoch' => [['epoch' => 1e30], 'epoch'],
+            'infinite worker_id' => [['worker_id' => INF], 'worker_id'],
+            'nan worker_id' => [['worker_id' => NAN], 'worker_id'],
+            'int-overflow string worker_id' => [['worker_id' => '9223372036854775808'], 'outside the platform integer range'],
+            'negative int-overflow string epoch' => [['epoch' => '-9223372036854775809'], 'outside the platform integer range'],
         ];
+    }
+
+    public function testFromConfigPreservesBoundaryIntegerValues(): void
+    {
+        // PHP_INT_MAX / PHP_INT_MIN must reach the range checks intact instead
+        // of being rounded through float and cast to the opposite sign.
+        foreach ([PHP_INT_MAX, PHP_INT_MIN, (string) PHP_INT_MAX, (string) PHP_INT_MIN] as $value) {
+            try {
+                Snowflake::fromConfig(['worker_id' => $value]);
+                $this->fail('Expected InvalidWorkerIdException');
+            } catch (\Erikwang2013\Snowflake\Exceptions\InvalidWorkerIdException $e) {
+                $this->assertSame((int) $value, $e->workerId);
+                $this->assertSame(31, $e->maxWorkerId);
+            }
+        }
     }
 
     public function testFromConfigRejectsUnknownResolverClass(): void
@@ -163,6 +181,15 @@ class ConfigFactoryTest extends TestCase
         $this->expectException(\InvalidArgumentException::class);
 
         Snowflake::fromConfig(['worker_bits' => 32, 'datacenter_bits' => 32]);
+    }
+
+    public function testFromConfigAcceptsLeadingZeroIntegerStrings(): void
+    {
+        $snowflake = Snowflake::fromConfig(['worker_id' => '03', 'datacenter_id' => '007']);
+        $parsed = $snowflake->parseId($snowflake->id());
+
+        $this->assertSame(3, $parsed['worker_id']);
+        $this->assertSame(7, $parsed['datacenter_id']);
     }
 
     public function testFromConfigRejectsFractionalWorkerBits(): void

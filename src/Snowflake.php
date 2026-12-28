@@ -363,26 +363,53 @@ class Snowflake
      */
     private static function intConfig(mixed $value, string $name, bool $positive = false): int
     {
-        if (!is_numeric($value)) {
-            throw new \InvalidArgumentException(
-                sprintf('Config "%s" must be a numeric value, got "%s".', $name, get_debug_type($value))
-            );
+        if (is_int($value)) {
+            $int = $value;
+        } else {
+            if (!is_numeric($value)) {
+                throw new \InvalidArgumentException(
+                    sprintf('Config "%s" must be a numeric value, got "%s".', $name, get_debug_type($value))
+                );
+            }
+
+            // Integer strings are parsed exactly; going through float would
+            // round PHP_INT_MAX up to 2^63 and cast back to PHP_INT_MIN.
+            $string = is_string($value) ? trim($value) : null;
+            if ($string !== null && preg_match('/^[+-]?\d+$/', $string) === 1) {
+                $parsed = filter_var(
+                    (string) preg_replace('/^([+-]?)0+(?=\d)/', '$1', $string),
+                    FILTER_VALIDATE_INT
+                );
+                if ($parsed === false) {
+                    throw new \InvalidArgumentException(
+                        sprintf('Config "%s" is outside the platform integer range.', $name)
+                    );
+                }
+                $int = $parsed;
+            } else {
+                $number = (float) $value;
+                if (floor($number) !== $number) {
+                    throw new \InvalidArgumentException(
+                        sprintf(
+                            'Config "%s" must be an integer, got "%s".',
+                            $name,
+                            is_float($value) ? var_export($value, true) : (string) $value
+                        )
+                    );
+                }
+
+                // (float) PHP_INT_MAX rounds up to 2^63, so compare against
+                // the exact float bounds instead of the int constant.
+                if ($number >= 9223372036854775808.0 || $number < -9223372036854775808.0) {
+                    throw new \InvalidArgumentException(
+                        sprintf('Config "%s" is outside the platform integer range.', $name)
+                    );
+                }
+
+                $int = (int) $number;
+            }
         }
 
-        $number = (float) $value;
-        if (floor($number) !== $number) {
-            throw new \InvalidArgumentException(
-                sprintf('Config "%s" must be an integer, got "%s".', $name, (string) $value)
-            );
-        }
-
-        if ($number > PHP_INT_MAX || $number < PHP_INT_MIN) {
-            throw new \InvalidArgumentException(
-                sprintf('Config "%s" is outside the platform integer range.', $name)
-            );
-        }
-
-        $int = (int) $number;
         if ($positive && $int <= 0) {
             throw new \InvalidArgumentException(
                 sprintf('Config "%s" must be a positive integer, got %d.', $name, $int)
