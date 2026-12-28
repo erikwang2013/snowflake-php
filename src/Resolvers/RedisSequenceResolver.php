@@ -102,7 +102,16 @@ final class RedisSequenceResolver implements SequenceResolver
         }
 
         if ($counter === 1) {
-            $client->expire($key, $this->ttlSeconds);
+            $expired = $client->expire($key, $this->ttlSeconds);
+
+            // Like INCR, a failing client may return false/0 instead of throwing.
+            // Without a TTL the per-millisecond key would stay in Redis forever,
+            // so treat a failed EXPIRE as an outage rather than swallowing it.
+            if (!$expired) {
+                throw new \RuntimeException(
+                    sprintf('Redis client expire() returned %s, expected a truthy reply.', get_debug_type($expired))
+                );
+            }
         }
 
         return $counter;

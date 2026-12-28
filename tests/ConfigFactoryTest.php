@@ -9,7 +9,9 @@ declare(strict_types=1);
 namespace Erikwang2013\Snowflake\Tests;
 
 use PHPUnit\Framework\TestCase;
+use Erikwang2013\Snowflake\Contracts\SequenceResolver;
 use Erikwang2013\Snowflake\Resolvers\RandomSequenceResolver;
+use Erikwang2013\Snowflake\Resolvers\RedisSequenceResolver;
 use Erikwang2013\Snowflake\Resolvers\SequentialSequenceResolver;
 use Erikwang2013\Snowflake\Snowflake;
 
@@ -176,6 +178,24 @@ class ConfigFactoryTest extends TestCase
         Snowflake::fromConfig(['sequence_resolver' => \stdClass::class]);
     }
 
+    public function testFromConfigRejectsResolverWithRequiredConstructorArguments(): void
+    {
+        // RedisSequenceResolver implements the interface but requires a client;
+        // instantiation must fail as a config error, not an ArgumentCountError
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('could not be instantiated');
+
+        Snowflake::fromConfig(['sequence_resolver' => RedisSequenceResolver::class]);
+    }
+
+    public function testFromConfigRejectsAbstractResolverClass(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('could not be instantiated');
+
+        Snowflake::fromConfig(['sequence_resolver' => AbstractConfigResolver::class]);
+    }
+
     public function testFromConfigRejectsOutOfRangeBitConfig(): void
     {
         $this->expectException(\InvalidArgumentException::class);
@@ -207,4 +227,8 @@ class ConfigFactoryTest extends TestCase
 
         Snowflake::fromConfig(['sequence_resolver' => 123]);
     }
+}
+
+abstract class AbstractConfigResolver implements SequenceResolver
+{
 }
