@@ -551,7 +551,7 @@ $resolver = new RedisSequenceResolver($redis, 'snowflake:seq:', 1);
 $snowflake = new Snowflake(sequenceResolver: $resolver);
 ```
 
-`__construct(object $client, string $keyPrefix = 'snowflake:seq:', int $ttlSeconds = 1)` — the client is injected, so neither the `redis` extension nor Predis is required. A long TTL is safe: the counter then keeps growing inside the same millisecond, which correctly yields `null` until the next millisecond begins.
+`__construct(object $client, string $keyPrefix = 'snowflake:seq:', int $ttlSeconds = 1)` — the client is injected, so neither the `redis` extension nor Predis is required. A long TTL is safe: the counter then keeps growing inside the same millisecond, which correctly yields `null` until the next millisecond begins. Failed client replies are never ignored: `incr()` returning a non-positive/non-integer value, or the first `expire()` returning a falsy value (`false`/`0`), throws a `RuntimeException` instead of corrupting sequences or leaving a per-millisecond key without a TTL.
 
 ## Exception Handling
 
