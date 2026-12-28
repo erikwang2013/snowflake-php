@@ -571,11 +571,11 @@ $snowflake = new Snowflake(
 더 많은 워커를 지원하려면 비트 할당을 조정하십시오:
 
 ```php
-// 10 worker bits = 1024 workers, 0 datacenter bits = single DC
+// 10 worker bits = 1024 workers, 1 datacenter bit = 2 datacenters
 $snowflake = new Snowflake(
     workerId: $workerId,
     workerBits: 10,
-    datacenterBits: 0
+    datacenterBits: 1
 );
 ```
 

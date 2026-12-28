@@ -92,6 +92,15 @@ final class RedisSequenceResolver implements SequenceResolver
 
         $counter = $client->incr($key);
 
+        // Some clients (e.g. phpredis in non-throwing mode) return false on
+        // failure instead of throwing; treat that as an outage too rather
+        // than deriving a negative sequence from it.
+        if (!is_int($counter) || $counter < 1) {
+            throw new \RuntimeException(
+                sprintf('Redis client incr() returned %s, expected a positive integer.', get_debug_type($counter))
+            );
+        }
+
         if ($counter === 1) {
             $client->expire($key, $this->ttlSeconds);
         }

@@ -571,11 +571,11 @@ Con la distribución por defecto de 5+5 bits, puedes soportar hasta 32 datacente
 Para soportar más workers, ajusta la asignación de bits:
 
 ```php
-// 10 worker bits = 1024 workers, 0 datacenter bits = single DC
+// 10 worker bits = 1024 workers, 1 datacenter bit = 2 datacenters
 $snowflake = new Snowflake(
     workerId: $workerId,
     workerBits: 10,
-    datacenterBits: 0
+    datacenterBits: 1
 );
 ```
 

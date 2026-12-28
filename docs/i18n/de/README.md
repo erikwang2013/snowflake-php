@@ -571,11 +571,11 @@ Mit dem Standard-Layout von 5+5 Bit lassen sich bis zu 32 Datacenter × 32 Worke
 Um mehr Worker zu unterstützen, die Bit-Aufteilung anpassen:
 
 ```php
-// 10 worker bits = 1024 workers, 0 datacenter bits = single DC
+// 10 worker bits = 1024 workers, 1 datacenter bit = 2 datacenters
 $snowflake = new Snowflake(
     workerId: $workerId,
     workerBits: 10,
-    datacenterBits: 0
+    datacenterBits: 1
 );
 ```
 

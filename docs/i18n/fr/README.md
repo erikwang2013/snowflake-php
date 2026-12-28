@@ -571,11 +571,11 @@ Avec la disposition par défaut de 5+5 bits, vous pouvez adresser jusqu'à 32 da
 Pour prendre en charge davantage de workers, ajustez l'allocation des bits :
 
 ```php
-// 10 worker bits = 1024 workers, 0 datacenter bits = single DC
+// 10 worker bits = 1024 workers, 1 datacenter bit = 2 datacenters
 $snowflake = new Snowflake(
     workerId: $workerId,
     workerBits: 10,
-    datacenterBits: 0
+    datacenterBits: 1
 );
 ```
 

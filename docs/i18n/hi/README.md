@@ -571,11 +571,11 @@ default 5+5 bit layout के साथ आप अधिकतम 32 datacenters
 ज़्यादा workers support करने के लिए bit allocation बदलें:
 
 ```php
-// 10 worker bits = 1024 workers, 0 datacenter bits = single DC
+// 10 worker bits = 1024 workers, 1 datacenter bit = 2 datacenters
 $snowflake = new Snowflake(
     workerId: $workerId,
     workerBits: 10,
-    datacenterBits: 0
+    datacenterBits: 1
 );
 ```
 
