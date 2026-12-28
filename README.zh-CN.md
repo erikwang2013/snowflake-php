@@ -573,11 +573,11 @@ $snowflake = new Snowflake(
 如需更多节点，调整位分配：
 
 ```php
-// 10 worker 位 = 1024 个节点，0 datacenter 位 = 单数据中心
+// 10 worker 位 = 1024 个节点，1 datacenter 位 = 2 个数据中心（位宽至少为 1）
 $snowflake = new Snowflake(
     workerId: $workerId,
     workerBits: 10,
-    datacenterBits: 0
+    datacenterBits: 1
 );
 ```
 

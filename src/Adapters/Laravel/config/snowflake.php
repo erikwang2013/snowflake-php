@@ -45,7 +45,7 @@ return [
     | Bit Allocation
     |--------------------------------------------------------------------------
     |
-    | Total must not exceed 63 bits.
+    | Total must be less than 63 bits.
     |
     */
     'worker_bits' => env('SNOWFLAKE_WORKER_BITS', 5),
