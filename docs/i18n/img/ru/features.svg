@@ -99,9 +99,9 @@
 <rect x="684.3" y="604.0" width="126.2" height="18.0" rx="9" fill="#fbf9ff"/>
 <text x="747.4583333333334" y="617" font-size="10.5" fill="#6d28d9" font-weight="600" text-anchor="middle">ci.yml · release.yml</text>
 <text x="684.3333333333334" y="638.0" font-size="11.5" fill="#3d4d66" font-weight="400">Полный набор тестов PHPUnit, PHP</text>
-<text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">8.0–8.5 в CI, PHPStan уровня 8 на</text>
+<text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">8.0–8.6 в CI, PHPStan уровня 8 на</text>
 <text x="684.3333333333334" y="672.5" font-size="11.5" fill="#3d4d66" font-weight="400">src/, автоматическое</text>
 <text x="684.3333333333334" y="689.75" font-size="11.5" fill="#3d4d66" font-weight="400">версионирование при каждом пуше в</text>
 <text x="684.3333333333334" y="707.0" font-size="11.5" fill="#3d4d66" font-weight="400">main.</text>
-<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">Требования: PHP &gt;= 8.0 (CI: 8.0 – 8.5) · 64-битная система · один экземпляр на процесс или корутину, состояние последовательности не разделяется</text>
+<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">Требования: PHP &gt;= 8.0 (CI: 8.0 – 8.6) · 64-битная система · один экземпляр на процесс или корутину, состояние последовательности не разделяется</text>
 </svg>

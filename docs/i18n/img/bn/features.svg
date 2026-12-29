@@ -102,8 +102,8 @@
 <rect x="684.3" y="604.0" width="126.2" height="18.0" rx="9" fill="#fbf9ff"/>
 <text x="747.4583333333334" y="617" font-size="10.5" fill="#6d28d9" font-weight="600" text-anchor="middle">ci.yml · release.yml</text>
 <text x="684.3333333333334" y="638.0" font-size="11.5" fill="#3d4d66" font-weight="400">সম্পূর্ণ PHPUnit স্যুট, CI-তে PHP</text>
-<text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">8.0-8.5, src/-এ PHPStan level 8, এবং</text>
+<text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">8.0-8.6, src/-এ PHPStan level 8, এবং</text>
 <text x="684.3333333333334" y="672.5" font-size="11.5" fill="#3d4d66" font-weight="400">main-এ প্রতি পুশে অটোমেটিক</text>
 <text x="684.3333333333334" y="689.75" font-size="11.5" fill="#3d4d66" font-weight="400">ভার্সনিং।</text>
-<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">রানটাইম: PHP &gt;= 8.0 (CI-তে 8.0 – 8.5) · 64-bit সিস্টেম · প্রতি প্রসেস বা করুটিনে একটি ইনস্ট্যান্স, sequence স্টেট কখনো শেয়ার হয় না</text>
+<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">রানটাইম: PHP &gt;= 8.0 (CI-তে 8.0 – 8.6) · 64-bit সিস্টেম · প্রতি প্রসেস বা করুটিনে একটি ইনস্ট্যান্স, sequence স্টেট কখনো শেয়ার হয় না</text>
 </svg>

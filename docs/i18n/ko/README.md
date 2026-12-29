@@ -68,7 +68,7 @@ snowflake-php/
 │   ├── phpstan/stubs/                      # Framework stubs for static analysis
 │   └── i18n/labels.<lang>.json             # Diagram strings, one file per language
 ├── phpstan.neon.dist                       # Level 8 static analysis config
-└── .github/workflows/                      # ci.yml (PHP 8.0–8.5), release.yml
+└── .github/workflows/                      # ci.yml (PHP 8.0–8.6), release.yml
 ```
 
 ## 아키텍처
@@ -104,7 +104,7 @@ snowflake-php/
 
 ## 요구 사항
 
-- PHP >= 8.0 (CI에서 8.0 – 8.5 검증, `src/`에 PHPStan level 8 적용)
+- PHP >= 8.0 (CI에서 8.0 – 8.6에 걸쳐 150개 PHPUnit 테스트 검증, `src/`에 PHPStan level 8 적용)
 - 64비트 시스템 (네이티브 64비트 정수 연산에 필요)
 - 프로세스/코루틴당 인스턴스 하나 — Snowflake 인스턴스는 시퀀스 상태를 메모리에 보관하므로 프로세스나 코루틴 간에 공유해서는 안 됩니다
 
@@ -283,6 +283,8 @@ class IndexController
 use Erikwang2013\Snowflake\Adapters\ThinkPHP\Facade;
 $id = Facade::id();
 ```
+
+> ThinkPHP 8에서 검증됨: `php think service:discover`는 종료 코드 0으로 끝나며, `app('snowflake')`, `Snowflake` 주입, Facade 모두 동일한 공유 생성기 인스턴스를 반환합니다.
 
 ### Hyperf
 

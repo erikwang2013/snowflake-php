@@ -68,7 +68,7 @@ snowflake-php/
 │   ├── phpstan/stubs/                      # Framework stubs for static analysis
 │   └── i18n/labels.<lang>.json             # Diagram strings, one file per language
 ├── phpstan.neon.dist                       # Level 8 static analysis config
-└── .github/workflows/                      # ci.yml (PHP 8.0–8.5), release.yml
+└── .github/workflows/                      # ci.yml (PHP 8.0–8.6), release.yml
 ```
 
 ## Arsitektur
@@ -104,7 +104,7 @@ State instance (`lastTimestamp` plus kursor resolver) hidup di memori dan tidak 
 
 ## Persyaratan
 
-- PHP >= 8.0 (8.0 – 8.5 terverifikasi di CI, bersama PHPStan level 8 pada `src/`)
+- PHP >= 8.0 (150 tes PHPUnit pada 8.0 – 8.6 di CI, bersama PHPStan level 8 pada `src/`)
 - Sistem 64-bit (wajib untuk operasi integer 64-bit native)
 - Satu instance per proses/coroutine — instance Snowflake menyimpan state sequence-nya di memori dan tidak boleh dibagi antar proses atau coroutine
 
@@ -283,6 +283,8 @@ class IndexController
 use Erikwang2013\Snowflake\Adapters\ThinkPHP\Facade;
 $id = Facade::id();
 ```
+
+> Terverifikasi di ThinkPHP 8: `php think service:discover` keluar dengan kode 0, dan `app('snowflake')`, injeksi `Snowflake`, serta Facade semuanya mengembalikan instance generator bersama yang sama.
 
 ### Hyperf
 

@@ -68,7 +68,7 @@ snowflake-php/
 │   ├── phpstan/stubs/                      # 静态分析用的框架桩
 │   └── i18n/labels.<lang>.json             # 各语言的图内文案
 ├── phpstan.neon.dist                       # Level 8 静态分析配置
-└── .github/workflows/                      # ci.yml（PHP 8.0–8.5）、release.yml
+└── .github/workflows/                      # ci.yml（PHP 8.0–8.6）、release.yml
 ```
 
 ## 架构设计
@@ -104,7 +104,7 @@ snowflake-php/
 
 ## 环境要求
 
-- PHP >= 8.0（CI 已验证 8.0 – 8.5，并对 `src/` 执行 PHPStan level 8 静态分析）
+- PHP >= 8.0（CI 已验证 8.0 – 8.6 共 150 个 PHPUnit 测试，并对 `src/` 执行 PHPStan level 8 静态分析）
 - 64 位系统（64 位整数运算所必需）
 - 每进程/协程独立实例 — 实例在内存中维护序列状态，不可跨进程或协程共享
 
@@ -283,6 +283,8 @@ class IndexController
 use Erikwang2013\Snowflake\Adapters\ThinkPHP\Facade;
 $id = Facade::id();
 ```
+
+> 已在 ThinkPHP 8 上验证：`php think service:discover` 返回 0，`app('snowflake')`、`Snowflake` 依赖注入与 Facade 解析到同一个共享生成器实例。
 
 ### Hyperf
 

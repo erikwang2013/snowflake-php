@@ -96,9 +96,9 @@
 <text x="684.3333333333334" y="596" font-size="13.0" fill="#0f1e33" font-weight="700">Quality &amp; delivery</text>
 <rect x="684.3" y="604.0" width="126.2" height="18.0" rx="9" fill="#fbf9ff"/>
 <text x="747.4583333333334" y="617" font-size="10.5" fill="#6d28d9" font-weight="600" text-anchor="middle">ci.yml · release.yml</text>
-<text x="684.3333333333334" y="638.0" font-size="11.5" fill="#3d4d66" font-weight="400">A full PHPUnit suite, PHP 8.0-8.5 in</text>
+<text x="684.3333333333334" y="638.0" font-size="11.5" fill="#3d4d66" font-weight="400">A full PHPUnit suite, PHP 8.0-8.6 in</text>
 <text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">CI, PHPStan level 8 on src/, and</text>
 <text x="684.3333333333334" y="672.5" font-size="11.5" fill="#3d4d66" font-weight="400">automatic versioning on every push to</text>
 <text x="684.3333333333334" y="689.75" font-size="11.5" fill="#3d4d66" font-weight="400">main.</text>
-<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">Runtime: PHP &gt;= 8.0 (CI covers 8.0 – 8.5) · 64-bit system · one instance per process or coroutine, sequence state is never shared</text>
+<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">Runtime: PHP &gt;= 8.0 (CI covers 8.0 – 8.6) · 64-bit system · one instance per process or coroutine, sequence state is never shared</text>
 </svg>
