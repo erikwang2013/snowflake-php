@@ -102,8 +102,8 @@
 <rect x="684.3" y="604.0" width="126.2" height="18.0" rx="9" fill="#fbf9ff"/>
 <text x="747.4583333333334" y="617" font-size="10.5" fill="#6d28d9" font-weight="600" text-anchor="middle">ci.yml · release.yml</text>
 <text x="684.3333333333334" y="638.0" font-size="11.5" fill="#3d4d66" font-weight="400">Una suite PHPUnit completa, PHP</text>
-<text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">8.0-8.5 en CI, PHPStan nivel 8 sobre</text>
+<text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">8.0-8.6 en CI, PHPStan nivel 8 sobre</text>
 <text x="684.3333333333334" y="672.5" font-size="11.5" fill="#3d4d66" font-weight="400">src/ y versionado automático en cada</text>
 <text x="684.3333333333334" y="689.75" font-size="11.5" fill="#3d4d66" font-weight="400">push a main.</text>
-<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">Entorno: PHP &gt;= 8.0 (la CI cubre 8.0 – 8.5) · sistema de 64 bits · una instancia por proceso o corrutina, el estado de secuencia nunca se comparte</text>
+<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">Entorno: PHP &gt;= 8.0 (la CI cubre 8.0 – 8.6) · sistema de 64 bits · una instancia por proceso o corrutina, el estado de secuencia nunca se comparte</text>
 </svg>

@@ -94,8 +94,8 @@
 <text x="684.3333333333334" y="596" font-size="13.0" fill="#0f1e33" font-weight="700">الجودة والتسليم</text>
 <rect x="684.3" y="604.0" width="126.2" height="18.0" rx="9" fill="#fbf9ff"/>
 <text x="747.4583333333334" y="617" font-size="10.5" fill="#6d28d9" font-weight="600" text-anchor="middle">ci.yml · release.yml</text>
-<text x="684.3333333333334" y="638.0" font-size="11.5" fill="#3d4d66" font-weight="400">حزمة PHPUnit كاملة، وPHP 8.0–8.5 في</text>
+<text x="684.3333333333334" y="638.0" font-size="11.5" fill="#3d4d66" font-weight="400">حزمة PHPUnit كاملة، وPHP 8.0–8.6 في</text>
 <text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">CI، وPHPStan بمستوى 8 على src/،</text>
 <text x="684.3333333333334" y="672.5" font-size="11.5" fill="#3d4d66" font-weight="400">وإصدار آلي عند كل دفع إلى main.</text>
-<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">بيئة التشغيل: PHP &gt;= 8.0 (تغطي CI الإصدارات 8.0 – 8.5) · نظام 64 بت · نسخة واحدة لكل عملية أو coroutine، وحالة التسلسل لا تُشارك أبدًا</text>
+<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">بيئة التشغيل: PHP &gt;= 8.0 (تغطي CI الإصدارات 8.0 – 8.6) · نظام 64 بت · نسخة واحدة لكل عملية أو coroutine، وحالة التسلسل لا تُشارك أبدًا</text>
 </svg>

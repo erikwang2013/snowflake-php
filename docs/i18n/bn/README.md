@@ -68,7 +68,7 @@ snowflake-php/
 │   ├── phpstan/stubs/                      # Framework stubs for static analysis
 │   └── i18n/labels.<lang>.json             # Diagram strings, one file per language
 ├── phpstan.neon.dist                       # Level 8 static analysis config
-└── .github/workflows/                      # ci.yml (PHP 8.0–8.5), release.yml
+└── .github/workflows/                      # ci.yml (PHP 8.0–8.6), release.yml
 ```
 
 ## আর্কিটেকচার
@@ -104,7 +104,7 @@ snowflake-php/
 
 ## প্রয়োজনীয়তা
 
-- PHP >= 8.0 (CI-তে 8.0 – 8.5 টেস্টেড, সাথে `src/`-এ PHPStan level 8)
+- PHP >= 8.0 (CI-তে 8.0 – 8.6 জুড়ে 150টি PHPUnit টেস্ট, সাথে `src/`-এ PHPStan level 8)
 - 64-bit সিস্টেম (নেটিভ 64-bit ইন্টিজার অপারেশনের জন্য আবশ্যক)
 - প্রতি প্রসেস/করুটিনে একটি ইনস্ট্যান্স — Snowflake ইনস্ট্যান্স তার sequence স্টেট মেমোরিতে রাখে, তাই প্রসেস বা করুটিনের মধ্যে শেয়ার করা যাবে না
 
@@ -283,6 +283,8 @@ class IndexController
 use Erikwang2013\Snowflake\Adapters\ThinkPHP\Facade;
 $id = Facade::id();
 ```
+
+> ThinkPHP 8-এ যাচাই করা হয়েছে: `php think service:discover` exit 0 দেয়, এবং `app('snowflake')`, `Snowflake` injection ও Facade সবই একই শেয়ার্ড generator instance রিটার্ন করে।
 
 ### Hyperf
 

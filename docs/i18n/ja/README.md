@@ -68,7 +68,7 @@ snowflake-php/
 │   ├── phpstan/stubs/                      # Framework stubs for static analysis
 │   └── i18n/labels.<lang>.json             # Diagram strings, one file per language
 ├── phpstan.neon.dist                       # Level 8 static analysis config
-└── .github/workflows/                      # ci.yml (PHP 8.0–8.5), release.yml
+└── .github/workflows/                      # ci.yml (PHP 8.0–8.6), release.yml
 ```
 
 ## アーキテクチャ
@@ -104,7 +104,7 @@ snowflake-php/
 
 ## 動作要件
 
-- PHP >= 8.0（CI で 8.0 – 8.5 を検証済み。あわせて `src/` に PHPStan レベル 8 を適用）
+- PHP >= 8.0（CI で 8.0 – 8.6 の 150 件の PHPUnit テストを検証済み。あわせて `src/` に PHPStan レベル 8 を適用）
 - 64 ビット環境（ネイティブの 64 ビット整数演算に必要）
 - プロセス／コルーチンごとに 1 インスタンス — Snowflake インスタンスはシーケンス状態をメモリに保持するため、プロセスやコルーチンをまたいで共有しないでください
 
@@ -283,6 +283,8 @@ class IndexController
 use Erikwang2013\Snowflake\Adapters\ThinkPHP\Facade;
 $id = Facade::id();
 ```
+
+> ThinkPHP 8 で検証済み：`php think service:discover` は終了コード 0 で完了し、`app('snowflake')`、`Snowflake` の依存注入、Facade はすべて同じ共有ジェネレーターインスタンスを解決します。
 
 ### Hyperf
 

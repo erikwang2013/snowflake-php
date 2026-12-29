@@ -92,8 +92,8 @@
 <rect x="684.3" y="604.0" width="126.2" height="18.0" rx="9" fill="#fbf9ff"/>
 <text x="747.4583333333334" y="617" font-size="10.5" fill="#6d28d9" font-weight="600" text-anchor="middle">ci.yml · release.yml</text>
 <text x="684.3333333333334" y="638.0" font-size="11.5" fill="#3d4d66" font-weight="400">充実した PHPUnit スイート、CI の PHP</text>
-<text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">8.0〜8.5、src/ に対する PHPStan レベ</text>
+<text x="684.3333333333334" y="655.25" font-size="11.5" fill="#3d4d66" font-weight="400">8.0〜8.6、src/ に対する PHPStan レベ</text>
 <text x="684.3333333333334" y="672.5" font-size="11.5" fill="#3d4d66" font-weight="400">ル 8、main への push ごとの自動バージ</text>
 <text x="684.3333333333334" y="689.75" font-size="11.5" fill="#3d4d66" font-weight="400">ョニング。</text>
-<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">動作環境：PHP &gt;= 8.0 (CI は 8.0〜8.5) · 64 ビット環境 · プロセスまたはコルーチンごとに 1 インスタンス、シーケンス状態は共有されません</text>
+<text x="40" y="796" font-size="11.5" fill="#6b7c96" font-weight="400">動作環境：PHP &gt;= 8.0 (CI は 8.0〜8.6) · 64 ビット環境 · プロセスまたはコルーチンごとに 1 インスタンス、シーケンス状態は共有されません</text>
 </svg>

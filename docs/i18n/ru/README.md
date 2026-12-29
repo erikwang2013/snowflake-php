@@ -68,7 +68,7 @@ snowflake-php/
 │   ├── phpstan/stubs/                      # Framework stubs for static analysis
 │   └── i18n/labels.<lang>.json             # Diagram strings, one file per language
 ├── phpstan.neon.dist                       # Level 8 static analysis config
-└── .github/workflows/                      # ci.yml (PHP 8.0–8.5), release.yml
+└── .github/workflows/                      # ci.yml (PHP 8.0–8.6), release.yml
 ```
 
 ## Архитектура
@@ -104,7 +104,7 @@ snowflake-php/
 
 ## Требования
 
-- PHP >= 8.0 (8.0 – 8.5 проверено в CI, плюс PHPStan уровня 8 на `src/`)
+- PHP >= 8.0 (150 тестов PHPUnit на 8.0 – 8.6 в CI, плюс PHPStan уровня 8 на `src/`)
 - 64-битная система (нужна для нативных 64-битных целочисленных операций)
 - Один экземпляр на процесс/корутину — экземпляр Snowflake хранит состояние последовательности в памяти и не должен разделяться между процессами или корутинами
 
@@ -283,6 +283,8 @@ class IndexController
 use Erikwang2013\Snowflake\Adapters\ThinkPHP\Facade;
 $id = Facade::id();
 ```
+
+> Проверено на ThinkPHP 8: `php think service:discover` завершается с кодом 0, а `app('snowflake')`, внедрение `Snowflake` и Facade получают один и тот же общий экземпляр генератора.
 
 ### Hyperf
 

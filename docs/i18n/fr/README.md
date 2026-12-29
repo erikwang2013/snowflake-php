@@ -68,7 +68,7 @@ snowflake-php/
 │   ├── phpstan/stubs/                      # Framework stubs for static analysis
 │   └── i18n/labels.<lang>.json             # Diagram strings, one file per language
 ├── phpstan.neon.dist                       # Level 8 static analysis config
-└── .github/workflows/                      # ci.yml (PHP 8.0–8.5), release.yml
+└── .github/workflows/                      # ci.yml (PHP 8.0–8.6), release.yml
 ```
 
 ## Architecture
@@ -104,7 +104,7 @@ L'état de l'instance (`lastTimestamp` et le curseur du resolver) vit en mémoir
 
 ## Prérequis
 
-- PHP >= 8.0 (8.0 – 8.5 vérifiés en CI, avec PHPStan niveau 8 sur `src/`)
+- PHP >= 8.0 (150 tests PHPUnit sur 8.0 – 8.6 en CI, avec PHPStan niveau 8 sur `src/`)
 - Système 64 bits (requis pour les opérations natives sur entiers 64 bits)
 - Une instance par processus/coroutine — une instance Snowflake conserve son état de séquence en mémoire et ne doit pas être partagée entre processus ou coroutines
 
@@ -283,6 +283,8 @@ class IndexController
 use Erikwang2013\Snowflake\Adapters\ThinkPHP\Facade;
 $id = Facade::id();
 ```
+
+> Vérifié sur ThinkPHP 8 : `php think service:discover` se termine avec le code 0, et `app('snowflake')`, l'injection de `Snowflake` et la Facade résolvent la même instance partagée du générateur.
 
 ### Hyperf
 
