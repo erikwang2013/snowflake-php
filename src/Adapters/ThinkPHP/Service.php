@@ -14,17 +14,18 @@ class Service extends BaseService
 {
     public function register(): void
     {
-        // Shared bindings: the generator keeps lastTimestamp and the sequence
+        // Shared binding: the generator keeps lastTimestamp and the sequence
         // cursor, so resolving a fresh instance per injection could hand out
-        // duplicate IDs within the same millisecond.
+        // duplicate IDs within the same millisecond. ThinkPHP's make() caches
+        // bound closures in $instances, so a two-argument bind() is already
+        // shared; the class name is aliased to the same binding so DI, app()
+        // and the Facade all resolve that single cached instance.
         $this->app->bind('snowflake', function () {
             return \Erikwang2013\Snowflake\Snowflake::fromConfig(
                 $this->app->config->get('snowflake', [])
             );
-        }, true);
+        });
 
-        $this->app->bind(\Erikwang2013\Snowflake\Snowflake::class, function () {
-            return $this->app->make('snowflake');
-        }, true);
+        $this->app->bind(\Erikwang2013\Snowflake\Snowflake::class, 'snowflake');
     }
 }

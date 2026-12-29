@@ -27,11 +27,12 @@ namespace think {
         public Config $config;
 
         /**
-         * Bind a class or interface to the container.
+         * Bind a class or interface to the container. A string concrete is an
+         * alias; make() caches every resolved object in $instances.
          *
          * @param \Closure|string|null $concrete
          */
-        public function bind(string $abstract, \Closure|string|null $concrete = null, bool $shared = false): void
+        public function bind(string $abstract, \Closure|string|null $concrete = null): void
         {
         }
 
